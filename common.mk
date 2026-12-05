@@ -5,6 +5,14 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+BUILD_BROKEN_SRC_DIR_RW_ALLOWLIST += .repo
+
+# Disable Artifact Requirements
+DISABLE_ARTIFACT_PATH_REQUIREMENTS := true
+
+# Build Duplicates
+BUILD_BROKEN_DUP_RULES := true
+
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.ipsec_tunnel_migration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.ipsec_tunnel_migration.xml
 
@@ -342,16 +350,8 @@ PRODUCT_PACKAGES += \
     EuiccSupportPixelOverlay \
     FrameworkResOverlayProductLaguna \
     FrameworkResOverlayVendorLaguna \
-    GazeOverlay \
-    GlanceableHubConfigOverlay \
-    GlanceableHubSettingsConfigOverlay \
-    GlanceableHubSettingsConfigOverlay2022 \
-    GlanceableHubSysuiConfigOverlay \
     GoogleConfigOverlay \
     GooglePermissionControllerSafetyCenterOverlay \
-    PixelConfigOverlay2019 \
-    PixelConfigOverlay2021 \
-    PixelConfigOverlayCommon \
     PixelConnectivityOverlay2025 \
     PixelDisplayServiceOverlayProductLaguna \
     PixelNfcOverlayCommon \
@@ -380,6 +380,7 @@ PRODUCT_PACKAGES += \
 TARGET_PRODUCT_PROP += device/google/laguna/product.prop
 TARGET_SYSTEM_EXT_PROP += device/google/laguna/system_ext.prop
 TARGET_VENDOR_PROP += device/google/laguna/vendor.prop
+TARGET_SYSTEM_PROP += device/google/laguna/system.prop
 
 # SecureElement
 PRODUCT_COPY_FILES += \
